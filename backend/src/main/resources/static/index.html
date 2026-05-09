@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DocPulse</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div>
+        <h1>DocPulse</h1>
+        <p class="sub">Generate release notes + API summary from commits and OpenAPI snippets</p>
+      </div>
+      <div class="pill" id="apiStatus">Checking API…</div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Input</h2>
+
+        <label>Service Name</label>
+        <input id="serviceName" placeholder="e.g., Catalog Service" />
+
+        <div class="row2">
+          <div>
+            <label>Version From</label>
+            <input id="vFrom" placeholder="e.g., 1.4.0" />
+          </div>
+          <div>
+            <label>Version To</label>
+            <input id="vTo" placeholder="e.g., 1.5.0" />
+          </div>
+        </div>
+
+        <label>Commit Messages</label>
+        <textarea id="commits" rows="6" placeholder="- Add /items endpoint\n- Rename field authorName -> author\n- Deprecate /v1/search"></textarea>
+
+        <label>OpenAPI snippet / endpoint list (optional)</label>
+        <textarea id="openapi" rows="8" placeholder="GET /items\nPOST /items\nGET /search"></textarea>
+
+        <div class="row">
+          <button id="genBtn">Generate Docs</button>
+        </div>
+
+        <div class="small">
+          Tip: API runs on 8082 by default (avoids common 8080 conflicts).
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Output</h2>
+        <div id="emptyState" class="empty">Generate to see release notes, breaking changes, and API summary.</div>
+
+        <div id="result" class="hide">
+          <div class="score">
+            <div>
+              <div class="k">Latency</div>
+              <div class="v" id="latency">—</div>
+            </div>
+          </div>
+
+          <h3>Release Notes</h3>
+          <pre id="notes"></pre>
+
+          <h3>Breaking Changes</h3>
+          <ul id="breaking"></ul>
+
+          <h3>API Summary</h3>
+          <div id="apiSummary" class="table"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <span>Java 17 • Maven • Tomcat-ready WAR • Python AI microservice • TypeScript UI source included</span>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
